@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table, tr, td{
+            
+            border:2px solid black;
+            border-collapse: collapse;
+        }
+    </style>
+</head>
+<body>
+    <input type="text" id="name"/> <br/>
+    <input type="text" id="no"/><br/>
+    <button>add</button><br/>
+    <table style="width:80%">
+        <thead>
+            <tr>
+                <td>Name</td>
+                <td>Age</td>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+        
+    </table>
+
+    <h1></h1>
+    <script>
+        const btn = document.querySelector("button");
+        const name = document.querySelector("#name");
+        const age = document.querySelector("#no");
+        btn.addEventListener("click",()=>{
+            const tr = document.createElement("tr");
+            const tdName = document.createElement("td");
+            const tdAge = document.createElement("td");
+            tdName.innerText = name.value;
+            tdAge.innerText = age.value;
+            tr.append(tdName,tdAge);
+            document.querySelector("tbody").appendChild(tr);
+        })
+        const h1 = document.querySelector("h1")
+        // sessionStorage.setItem("h1","some data")
+        // h1.innerText = sessionStorage.getItem("h1");
+
+
+
+        // const arr = [12,23,45,68];
+        const arr = {
+            name:"abc",
+            age:12
+        }
+        localStorage.h1 = JSON.stringify(arr);
+        var a = JSON.parse(localStorage.h1)
+        h1.innerText = a.name;
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text"/>
+    <button>+</button>
+    <button id="delete">X</button>
+    <h1></h1>
+    <script>
+       
+        const a = [];
+        const input = document.querySelector("input")
+        // input.addEventListener("change",()=>{
+        //     a.push(input.value)
+        //     document.querySelector("h1").innerText = a.join(", ");
+                
+        // })
+
+         input.addEventListener("keyup",(e)=>{
+            if(e.key=="Enter"){
+                a.push(input.value)
+            document.querySelector("h1").innerText = a.join(", ");
+            }
+                
+        })
+        
+        document.querySelector("#delete").addEventListener("click",()=>{
+            const value = input.value;
+            const index = a.indexOf(value);
+            if(index == -1) {
+                alert("Value not found") 
+                return
+            }
+            a.splice(index,1);
+              document.querySelector("h1").innerText = a.join(", ");
+        })
+    </script>
+</body>
+</html>
